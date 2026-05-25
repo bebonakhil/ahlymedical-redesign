@@ -182,3 +182,118 @@ header {
   font-size: 1.2rem;
   margin-bottom: 30px;
 }
+
+/* Medical Coverage Section */
+.medical-coverage {
+  position: relative;
+  overflow: hidden;
+}
+
+.coverage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Data Nodes */
+.data-network {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.data-node {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  gap: 20px;
+  width: 90%;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.data-node:hover {
+  transform: translateX(-15px) scale(1.02) !important;
+  border-color: var(--primary-green);
+  box-shadow: 0 10px 25px rgba(0, 139, 69, 0.15);
+}
+
+.data-node.staggered-1 {
+  margin-right: 10%;
+}
+
+.node-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.node-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.node-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.node-number::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--primary-green);
+  border-radius: 2px;
+}
+
+.node-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Map Container */
+.map-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.egypt-map-img {
+  width: 100%;
+  max-width: 550px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 992px) {
+  .coverage-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .data-node.staggered-1 {
+    margin-right: 0;
+  }
+  
+  .data-node {
+    width: 100%;
+  }
+}
+
